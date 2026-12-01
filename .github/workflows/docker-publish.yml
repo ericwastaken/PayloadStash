@@ -101,6 +101,7 @@ jobs:
           python tests/test_header_case.py
           python tests/test_url_operators.py
           python tests/test_amqp.py
+          python tests/test_expect_features.py
           python tests/test_hooks.py
 
       - name: Set up Docker Buildx

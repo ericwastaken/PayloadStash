@@ -4,7 +4,7 @@ This guide covers maintainer development checks, GitHub Release publication, and
 
 ## Release publication model
 
-The test suite runs in `.github/workflows/tests.yml` on every pull request and on every push to `main`. The release workflow repeats the same scripts before building an image.
+The test suite runs in `.github/workflows/tests.yml` on every pull request and on every push to `main`, so a change is tested before it merges. The release workflow repeats the same scripts before building an image.
 
 The workflow in `.github/workflows/docker-publish.yml` runs only when a GitHub Release is published:
 
@@ -50,6 +50,7 @@ Run the application tests before committing:
 /opt/homebrew/bin/uv run python tests/test_header_case.py
 /opt/homebrew/bin/uv run python tests/test_url_operators.py
 /opt/homebrew/bin/uv run python tests/test_amqp.py
+/opt/homebrew/bin/uv run python tests/test_expect_features.py
 /opt/homebrew/bin/uv run python tests/test_hooks.py
 ```
 
