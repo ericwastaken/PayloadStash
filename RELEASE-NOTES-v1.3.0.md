@@ -44,6 +44,15 @@ matches nothing is now `0` instead of `null` (see *Behaviour change* below).
   can assert that exactly one request won. Results appear in the log, the report and the CSV, and count toward the
   exit code. A dry run skips them.
 
+- **Script hooks: `Hooks.BeforeAll`, `Hooks.AfterAll`, and sequence-level `Before`.** A config can run shell
+  commands at three points: once before the first sequence, once after the run, and right before one sequence.
+  `${captured:KEY}` in a hook command is filled in as a whole argument; a missing capture fails the hook. A
+  failed `BeforeAll` sends no requests and exits `9`; a failed `Before` or `AfterAll` exits `1`. Hook output goes
+  to the console, the run log, and a new Hooks table in the report, with secrets redacted. A dry run skips hooks.
+  The container image adds `curl`, `jq`, and the Docker CLI so these scripts have something to run; with the
+  host's Docker socket mounted, a hook can control the host's Docker. See the
+  [Script hooks](https://ericwastaken.github.io/PayloadStash/configuration/hooks/) page.
+
 #### Behaviour change
 
 - **`::count` on zero matches is `0`, not `null`.** A 1.2.0 assertion of `"…::count": { exists: false }` (the old
